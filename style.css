@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f8fafc !important;
+}
+
+.expense-tracker {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.expense-tracker h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.expense-tracker input,
+.expense-tracker select {
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+/* Start Form */
+.expense-tracker form button[type="submit"],
+.expense-tracker form .save-edit button {
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+.expense-tracker form button[type="submit"]:hover,
+.expense-tracker form .cancel-edite:hover {
+    background: #4f46e5;
+}
+
+/* End Form */
+
+/* Start Searching and Filters */
+.expense-tracker .searching-and-filters .search label {
+    top: 0.5rem;
+    left: 1.1rem;
+    cursor: pointer;
+}
+
+.expense-tracker .searching-and-filters .search input {
+    padding-left: 2rem;
+    padding-right: 0rem;
+}
+
+.expense-tracker .searching-and-filters .filters {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.expense-tracker .searching-and-filters button[type="button"] {
+    background: transparent;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    /* margin: 0 0.3rem; */
+    padding: 0.3rem 0.4rem;
+    border-radius: 8px;
+}
+
+.expense-tracker .searching-and-filters button[type="button"].active {
+    background: aliceblue;
+    color: blueviolet;
+}
+
+/* End Searching and Filters */
+
+/* Start Sort */
+.expense-tracker .sort {
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.expense-tracker .sort label,
+.expense-tracker .sort select {
+    cursor: pointer;
+}
+
+/* End Sort */
+
+/* Start Box Expense */
+.expense-tracker .box-expense .expense {
+    border: 1px solid #f1f5f9;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+}
+
+.expense-tracker .box-expense .expense .description {
+    /* width: 35rem; */
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.expense-tracker .box-expense .expense .category.food {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.expense-tracker .box-expense .expense .category.transport {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.expense-tracker .box-expense .expense .category.fun {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.expense-tracker .box-expense .expense .category.bills {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.expense-tracker .box-expense .expense .category.other {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.expense-tracker .box-expense .expense .date {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.expense-tracker .box-expense .expense .amount {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.expense-tracker .box-expense .expense .action button {
+    background: none;
+    border: none;
+    padding: 0 0.3rem;
+}
+
+.expense-tracker .box-expense .expense .action i {
+    background: transparent;
+    color: #94a3b8;
+}
+
+.expense-tracker .box-expense .expense .action .fa-pen:hover {
+    color: #6366f1;
+}
+
+.expense-tracker .box-expense .expense .action .fa-x:hover {
+    color: #ef4444;
+}
+
+/* End Box Expense */
+
+/* Start Empty State */
+.empty-state,
+.empty-state-chart {
+
+    color: #94a3b8;
+}
+
+/* End Empty State */
+
+.chart-container {
+    width: 90%;
+    margin: auto;
+}
+
+
+/* Media */
+/*  Small Screen (Mobile)*/
+@media all and (min-width: 320px) {
+    .expense-tracker .searching-and-filters .filters {
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 0.5rem;
+    }
+}
+
+/* Small Screen (Tablet or Destop)*/
+@media all and (min-width: 576px) {
+    .expense-tracker .searching-and-filters .filters {
+        margin-top: 0;
+    }
+}
+
+/* Medium Screen */
+@media all and (min-width: 768px) {
+    .expense-tracker .searching-and-filters .filters {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}

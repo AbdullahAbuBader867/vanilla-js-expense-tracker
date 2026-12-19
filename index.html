@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Expense Tracker</title>
+        <!-- Add link Bootstrap -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" >
+        <!-- Add link Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+        <!-- Add Font Family -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <!-- Add link style css -->
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <!-- Start Expense Tracker -->
+        <div class="expense-tracker container">
+            <!-- Title -->
+            <h1 class="text-center">Expense Tracker</h1>
+            <!-- Form Inputs -->
+            <form id="myForm" class="mb-2">
+                <!-- Input Description -->
+                <input type="text" class="form-control" id="descriptionInput" placeholder="Enter Description..." maxlength="100" required>
+
+                <!-- Inputs  -->
+                <div class="row">
+                    <!-- Amount -->
+                    <div class="col-sm-6 col-md-4 d-flex flex-column justify-content-start mt-sm-2 mt-md-3 mt-2">
+                        <label class="form-label" for="amountInput">Amount</label>
+                        <input type="number" class="form-control" id="amountInput" step="0.1" placeholder="Enter Amount" min="0" required>
+                    </div>
+                    <!-- Category -->
+                    <div class="col-sm-6 col-md-4 d-flex flex-column justify-content-start mt-sm-2 mt-md-3 mt-2">
+                        <label for="categoryInput" class="form-label">Category</label>
+                        <select class="form-select" id="categoryInput">
+                            <option value="food" >Food</option>
+                            <option value="transport" >Transoprt</option>
+                            <option value="fun" >Fun</option>
+                            <option value="bills" >Bills</option>
+                            <option value="other" >Other</option>
+                        </select>
+                    </div>
+                    <!-- Date -->
+                    <div class="col-sm-6 col-md-4 d-flex flex-column justify-content-start mt-sm-2 mt-md-3 mt-2">
+                        <label class="form-label" for="dateInput">Date</label>
+                        <input type="date" class="form-control" id="dateInput">
+                    </div>
+                </div>
+
+                <!-- Buttons Edit -->
+                <div class="save-edit mt-3" hidden>
+                    <div class="d-flex justify-content-end gap-2" >
+                        <button type="button" class="cancel-edite">Cancel Edite</button>
+                        <button type="submit" id="btnSaveEdit">Save Edite</button>
+                    </div>
+                </div>
+
+                <!-- Button Submit -->
+                <div class="add-expense mt-3">
+                    <div class="d-flex justify-content-end">
+                        <button type="submit">Add expense</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Chart.js -->
+            <div class="chart-container position-relative mt-2" >
+                <canvas id="expenseChart" hidden></canvas>
+            </div>
+            <!-- empty state chart -->
+            <div class="empty-state-chart my-4 text-center" >No expenses yet. Add your first one above.</div>
+
+            <!-- Searching and Filters -->
+            <div class="searching-and-filters row  my-3">
+                <div class="search col-sm-5 col-md-4 position-relative">
+                    <label for="searchInput" class="position-absolute">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </label>
+                    <input type="search" class="py-2 form-control" id="searchInput" placeholder="Searching...">
+                </div>
+                <div class="filters col-sm-7 col-md-8">
+                    <button type="button" class="filter active" data-filter="all">All</button>
+                    <button type="button" class="filter" data-filter="food">Food</button>
+                    <button type="button" class="filter" data-filter="transport">Transport</button>
+                    <button type="button" class="filter" data-filter="fun">Fun</button>
+                    <button type="button" class="filter" data-filter="bills">Bills</button>
+                    <button type="button" class="filter" data-filter="other">Other</button>
+                </div>
+            </div>
+
+            <!-- Sorting -->
+            <div class="sort">
+                <label for="sorting">Sort: </label>
+                <select id="sorting" >
+                    <option value="Newest first" selected>Newest first</option>
+                    <option value="Oldest first">Oldest first</option>
+                    <option value="Highest amount">Highest amount</option>
+                    <option value="Lowest amount">Lowest amount</option>
+                </select>
+            </div>
+
+            <!-- Box Expense -->
+            <div class="box-expense mt-3">
+            </div>
+            <!-- Empty State of Expense -->
+            <div class="empty-state my-4 text-center" hidden>No expenses match your filters.</div>
+        </div>
+        <!-- End Expense Tracker -->
+
+        <!-- Add a link to the providing CDN for Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
+        <!-- Add File main JS -->
+        <script src="main.js"></script>
+    </body>
+</html>
